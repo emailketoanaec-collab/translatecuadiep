@@ -58,6 +58,37 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
 #preview span{flex:1;font-size:12px;color:var(--muted)}
 #preview button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;color:var(--text)}
 .app.drag{outline:3px dashed var(--accent);outline-offset:-6px}
+.kbdhint{display:none}
+/* ===== Máy tính / màn hình rộng: kiểu hai cột ===== */
+@media (min-width:900px){
+  html,body{background:#eceef2}
+  .app{max-width:1240px;padding:16px 20px;gap:14px;background:transparent;
+       display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);}
+  header{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+  header h1{font-size:17px}
+  .composer{grid-column:1;grid-row:2;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;min-height:0}
+  #list{grid-column:2;grid-row:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;gap:10px}
+  #list::before{content:"Bản dịch";font-size:12px;font-weight:650;color:var(--muted);letter-spacing:.3px}
+  #list .item:not(:first-of-type){background:var(--bg)}
+  #list .item:first-of-type{border-color:var(--accent);padding:14px 16px}
+  #list .item:first-of-type .out{font-size:18px;line-height:1.55}
+  #list .item:first-of-type .cp{background:var(--accent);border-color:var(--accent);color:#fff;padding:7px 16px;font-size:13.5px}
+  #list .item:first-of-type .cp.done{background:var(--ok);border-color:var(--ok)}
+  #list .item:nth-of-type(2){margin-top:20px;position:relative}
+  #list .item:nth-of-type(2)::before{content:"Lịch sử";position:absolute;top:-21px;left:2px;font-size:12px;font-weight:650;color:var(--muted)}
+  #status{order:3;padding:8px 2px 0}
+  #preview{order:1}
+  .inrow{order:2;flex:1;min-height:0;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:minmax(0,1fr) auto;gap:10px;align-items:center}
+  #src{grid-column:1/-1;grid-row:1;height:100% !important;max-height:none;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.55;background:var(--card);resize:none;align-self:stretch}
+  #imgBtn{grid-column:1;grid-row:2}
+  .kbdhint{display:block;grid-column:2;grid-row:2;font-size:12px;color:var(--muted)}
+  #send{grid-column:3;grid-row:2;width:auto;height:40px;border-radius:10px;padding:0 22px;font-size:14px;font-weight:650}
+  #send::after{content:" Dịch"}
+  #preview img{height:90px;max-width:200px}
+  #sheet{top:50%;bottom:auto;transform:translateY(-50%);border-radius:14px;max-width:560px;max-height:90vh}
+  .empty{font-size:14px}
+}
+
 
 /* Cài đặt dạng bảng trượt */
 #sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:10}
@@ -97,6 +128,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
       </button>
       <input type="file" id="fileIn" accept="image/*" hidden>
       <textarea id="src" rows="1" placeholder="Nhập tin nhắn…" spellcheck="false" enterkeyhint="send"></textarea>
+      <span class="kbdhint">Enter dịch · Shift+Enter xuống dòng · Ctrl+V dán ảnh chụp</span>
       <button id="send" title="Dịch (Enter)" aria-label="Dịch">➤</button>
     </div>
   </div>
@@ -110,7 +142,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
     <select id="model">
       <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (nhanh nhất)</option>
       <option value="gemini-3.8-flash">Gemini 3.8 Flash (dịch tốt hơn)</option>
-      <option value="claude-haiku-4-5">Claude Haiku 4.5 (văn phong tự nhiên)</option>
+      <option value="claude-haiku-5-5">Claude Haiku 5.5 (văn phong tự nhiên)</option>
     </select>
   </div>
   <div class="f">
@@ -156,6 +188,8 @@ const S = Object.assign({
 // Chuyển cài đặt cũ (model Gemini 2.x đã ngừng) sang model mới
 if (/^gemini-2\./.test(S.model)) S.model = 'gemini-3.5-flash-lite';
 if (/^gemini-2\./.test(S.customModel)) S.customModel = '';
+if (S.model === 'claude-haiku-4-5') S.model = 'claude-haiku-5-5';
+if (S.customModel === 'claude-haiku-4-5' || S.customModel === 'claude-haiku-5-5') { S.model = 'claude-haiku-5-5'; S.customModel = ''; }
 LS.set('settings', S);
 const saveS = () => LS.set('settings', S);
 
@@ -391,10 +425,14 @@ function renderList(){
     list.innerHTML = '<div class="empty">Dán tin nhắn tiếng Hàn của sếp, hoặc gõ câu trả lời tiếng Việt.<br>Tin nhắn dài: chụp màn hình rồi dán vào đây (Ctrl+V) hoặc bấm nút ảnh.<br>Bấm vào bản dịch để copy.</div>';
     return;
   }
-  items.forEach(it => list.appendChild(makeItem(it)));
+  (isWide() ? [...items].reverse() : items).forEach(it => list.appendChild(makeItem(it)));
   scrollDown();
 }
-const scrollDown = () => { list.scrollTop = list.scrollHeight; };
+const wideMQ = window.matchMedia('(min-width:900px)');
+const isWide = () => wideMQ.matches;
+const scrollDown = () => { list.scrollTop = isWide() ? 0 : list.scrollHeight; };
+const addEl = el => { if (isWide()) list.prepend(el); else list.appendChild(el); };
+wideMQ.addEventListener('change', () => { renderList(); autoGrow(); });
 
 /* ---------- Dịch ---------- */
 const cache = new Map();
@@ -435,7 +473,7 @@ async function translate(force){
     if (!items.length) list.innerHTML = '';
     items.push(live);
     while (items.length > 10) { const x = items.shift(); dom.get(x)?.el.remove(); }
-    list.appendChild(makeItem(live));
+    addEl(makeItem(live));
   }
   const it = live;
   it.d = dir; it.s = text;
@@ -496,7 +534,7 @@ function send(){
 }
 
 /* ---------- Ô nhập ---------- */
-function autoGrow(){ src.style.height = 'auto'; src.style.height = Math.min(src.scrollHeight + 2, 140) + 'px'; }
+function autoGrow(){ if (isWide()) { src.style.height = ''; return; } src.style.height = 'auto'; src.style.height = Math.min(src.scrollHeight + 2, 140) + 'px'; }
 const schedule = () => { clearTimeout(timer); timer = setTimeout(() => translate(false), 400); };
 let composing = false;
 src.addEventListener('compositionstart', () => composing = true);
@@ -553,7 +591,7 @@ async function translateImage(file){
   if (!items.length) list.innerHTML = '';
   items.push(it);
   while (items.length > 10) { const x = items.shift(); dom.get(x)?.el.remove(); }
-  list.appendChild(makeItem(it)); paint(it, false); scrollDown();
+  addEl(makeItem(it)); paint(it, false); scrollDown();
   setStatus('Đang đọc và dịch ảnh…');
   const t0 = performance.now();
   let acc = '';
