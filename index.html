@@ -95,8 +95,8 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
   <div class="f">
     <label for="model">Model</label>
     <select id="model">
-      <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (nhanh nhất)</option>
-      <option value="gemini-2.5-flash">Gemini 2.5 Flash (nhanh, dịch tốt)</option>
+      <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (nhanh nhất)</option>
+      <option value="gemini-3.8-flash">Gemini 3.8 Flash (dịch tốt hơn)</option>
       <option value="claude-haiku-4-5">Claude Haiku 4.5 (văn phong tự nhiên)</option>
     </select>
   </div>
@@ -122,7 +122,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
   </div>
   <div class="f">
     <label for="customModel">Model khác (không bắt buộc)</label>
-    <input id="customModel" placeholder="VD: gemini-2.5-pro" spellcheck="false">
+    <input id="customModel" placeholder="VD: gemini-3.8-flash" spellcheck="false">
   </div>
   <div class="note">Key chỉ lưu trên trình duyệt của máy này, gửi thẳng tới Google/Anthropic. Phím tắt máy tính: Enter dịch · Shift+Enter xuống dòng · Alt+C copy · Esc xoá.</div>
   <button class="danger" id="clearHist">Xoá lịch sử dịch</button>
@@ -137,9 +137,13 @@ const LS = {
   set(k, v){ try{ localStorage.setItem('hvdich_'+k, JSON.stringify(v)); }catch(e){} }
 };
 const S = Object.assign({
-  geminiKey:'', claudeKey:'', model:'gemini-2.5-flash-lite', customModel:'',
+  geminiKey:'', claudeKey:'', model:'gemini-3.5-flash-lite', customModel:'',
   tone:'boss', bossTitle:'대표님', autoCopy:true, glossary:''
 }, LS.get('settings', {}));
+// Chuyển cài đặt cũ (model Gemini 2.x đã ngừng) sang model mới
+if (/^gemini-2\./.test(S.model)) S.model = 'gemini-3.5-flash-lite';
+if (/^gemini-2\./.test(S.customModel)) S.customModel = '';
+LS.set('settings', S);
 const saveS = () => LS.set('settings', S);
 
 const src = $('#src'), list = $('#list'), statusEl = $('#status');
@@ -251,17 +255,40 @@ async function httpError(res, p){
   if (s >= 500) return `Máy chủ ${p} đang quá tải (${s}) — thử lại`;
   return `Lỗi ${s}: ${msg.slice(0, 120)}`;
 }
+// Danh sách dự phòng: nếu model đang chọn bị Google ngừng (404) thì tự thử model kế tiếp
+const GEMINI_FALLBACK = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.8-flash', 'gemini-flash-latest'];
+let workingGemini = null;   // model đã chạy được trong phiên này
+
+async function geminiFetch(model, key, body, signal){
+  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+    method:'POST', signal, headers:{ 'Content-Type':'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
+  });
+}
 async function streamGemini({ model, key, system, text, signal }, onText){
-  const body = {
+  const base = {
     systemInstruction: { parts: [{ text: system }] },
     contents: [{ role:'user', parts: [{ text }] }],
     generationConfig: { temperature: 0.2, maxOutputTokens: 1024 }
   };
-  if (/2\.5-flash/.test(model)) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
-    method:'POST', signal, headers:{ 'Content-Type':'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
-  });
+  const tries = [...new Set([workingGemini && workingGemini.from === model ? workingGemini.to : model, model, ...GEMINI_FALLBACK])];
+  let res = null, used = null;
+  for (const m of tries) {
+    const body = JSON.parse(JSON.stringify(base));
+    // Tắt / giảm "suy nghĩ" để trả lời nhanh nhất
+    if (/2\.5-flash/.test(m)) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    else if (/^gemini-3/.test(m) || /latest/.test(m)) body.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+    res = await geminiFetch(m, key, body, signal);
+    if (res.status === 400 && body.generationConfig.thinkingConfig) {
+      const t = await res.clone().text();
+      if (/thinking/i.test(t)) { delete body.generationConfig.thinkingConfig; res = await geminiFetch(m, key, body, signal); }
+    }
+    if (res.status !== 404) { used = m; break; }
+  }
   if (!res.ok) throw new Error(await httpError(res, 'Gemini'));
+  if (used !== model) {
+    workingGemini = { from: model, to: used };
+    setTimeout(() => setStatus(`Model "${model}" không còn — đã tự dùng "${used}"`, 'ok'), 50);
+  }
   await readSSE(res, j => {
     if (j.error) throw new Error(j.error.message || 'Lỗi Gemini');
     for (const p of (j?.candidates?.[0]?.content?.parts || [])) if (p.text && !p.thought) onText(p.text);
@@ -346,7 +373,7 @@ const scrollDown = () => { list.scrollTop = list.scrollHeight; };
 /* ---------- Dịch ---------- */
 const cache = new Map();
 let ctrl = null, reqId = 0, timer = null, inFlight = false, commitAfter = false;
-const getModel = () => (S.customModel || S.model || 'gemini-2.5-flash-lite').trim();
+const getModel = () => (S.customModel || S.model || 'gemini-3.5-flash-lite').trim();
 
 function splitOut(acc){
   const main = [], hints = [];

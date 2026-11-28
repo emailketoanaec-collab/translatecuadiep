@@ -1,5 +1,5 @@
 // Lưu sẵn giao diện app để mở nhanh. Không bao giờ lưu nội dung dịch / API.
-const CACHE = 'dich-han-viet-v1';
+const CACHE = 'dich-han-viet-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
