@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f5f4f0">
 <title>Dịch Hàn – Việt</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dịch Hàn Việt">
 <style>
-:root{--bg:#f2f3f5;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--ok:#16a34a;--err:#dc2626}
+:root{--bg:#f5f4f0;--card:#fffefb;--text:#33373d;--muted:#8a8f96;--line:#e8e5df;--accent:#6b86ad;--accent-soft:#eef2f7;--accent-line:#cdd7e5;--ok:#5e9a7a;--err:#c2665e;--warm:#b08a5a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden}
 body{font-family:"Segoe UI",system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;font-size:15px;line-height:1.45}
@@ -23,14 +23,14 @@ header{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(
 header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:nowrap}
 .seg{display:flex;background:var(--bg);border-radius:8px;padding:2px}
 .seg button{border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:6px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 2px rgba(60,50,40,.08)}
 .gear{border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer;padding:2px 4px;line-height:1}
 
 /* Danh sách bản dịch */
 #list{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
 .empty{margin:auto;text-align:center;color:var(--muted);font-size:13.5px;padding:20px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
-.item:active{background:#f8fafc}
+.item:active{background:var(--accent-soft)}
 .item .src{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .item .row{display:flex;gap:8px;align-items:flex-start;margin-top:3px}
 .item .out{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word;font-size:16px}
@@ -39,8 +39,12 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
 .item .cp{flex:none;border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 .item .cp.done{background:var(--ok);border-color:var(--ok);color:#fff}
 .item .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.item .back{font-size:12.5px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);white-space:pre-wrap;word-break:break-word}
+.item .back b{font-weight:650;color:var(--muted)}
+#modeSeg button.on[data-mode="careful"]{color:var(--warm)}
+@media (max-width:480px){header h1{display:none} header{gap:6px} .seg button{padding:5px 8px}}
 .item .dir{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.3px;margin-right:4px}
-.item.live{border-color:var(--accent)}
+.item.live{border-color:var(--accent-line)}
 
 /* Ô nhập */
 .composer{background:var(--card);border-top:1px solid var(--line);padding:6px 8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
@@ -48,7 +52,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
 #status.err{color:var(--err)} #status.ok{color:var(--ok)}
 .inrow{display:flex;gap:6px;align-items:flex-end}
 #src{flex:1;min-width:0;border:1px solid var(--line);border-radius:18px;padding:8px 14px;font:inherit;font-size:16px;resize:none;outline:0;max-height:140px;min-height:40px;line-height:1.4;background:var(--bg);color:var(--text)}
-#src:focus{border-color:var(--accent);background:var(--card)}
+#src:focus{border-color:var(--accent-line);background:var(--card)}
 #send{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:18px;cursor:pointer}
 #imgBtn{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #imgBtn:hover{color:var(--accent);border-color:var(--accent)}
@@ -61,7 +65,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
 .kbdhint{display:none}
 /* ===== Máy tính / màn hình rộng: kiểu hai cột ===== */
 @media (min-width:900px){
-  html,body{background:#eceef2}
+  html,body{background:#efede8}
   .app{max-width:1240px;padding:16px 20px;gap:14px;background:transparent;
        display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);}
   header{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:10px 16px}
@@ -70,7 +74,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
   #list{grid-column:2;grid-row:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;gap:10px}
   #list::before{content:"Bản dịch";font-size:12px;font-weight:650;color:var(--muted);letter-spacing:.3px}
   #list .item:not(:first-of-type){background:var(--bg)}
-  #list .item:first-of-type{border-color:var(--accent);padding:14px 16px}
+  #list .item:first-of-type{border-color:var(--accent-line);background:var(--accent-soft);padding:14px 16px}
   #list .item:first-of-type .out{font-size:18px;line-height:1.55}
   #list .item:first-of-type .cp{background:var(--accent);border-color:var(--accent);color:#fff;padding:7px 16px;font-size:13.5px}
   #list .item:first-of-type .cp.done{background:var(--ok);border-color:var(--ok)}
@@ -91,7 +95,7 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
 
 
 /* Cài đặt dạng bảng trượt */
-#sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:10}
+#sheetBg{position:fixed;inset:0;background:rgba(40,35,30,.25);display:none;z-index:10}
 #sheetBg.open{display:block}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--card);border-radius:14px 14px 0 0;padding:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));max-height:88dvh;overflow-y:auto;z-index:11;display:none;flex-direction:column;gap:10px}
 #sheet.open{display:flex}
@@ -114,13 +118,17 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
       <button data-tone="boss">Sếp</button>
       <button data-tone="peer">Đồng nghiệp</button>
     </div>
+    <div class="seg" id="modeSeg">
+      <button data-mode="fast" title="Dịch nhanh">Nhanh</button>
+      <button data-mode="careful" title="Dịch kỹ, sát nghĩa hơn (chậm hơn vài giây) — dùng cho tin quan trọng">Kỹ</button>
+    </div>
     <button class="gear" id="gearBtn" title="Cài đặt" aria-label="Cài đặt">⚙</button>
   </header>
 
   <div id="list"></div>
 
   <div class="composer">
-    <div id="status">Gõ, dán chữ hoặc dán ảnh chụp tin nhắn — tự nhận diện và dịch</div>
+    <div id="status">Gõ xong bấm Enter (hoặc nút Dịch) — dán chữ / ảnh thì dịch ngay</div>
     <div id="preview"><img id="previewImg" alt="Ảnh chụp màn hình"><span>Ảnh chụp tin nhắn — đang dịch…</span><button id="removeImg">Bỏ ảnh</button></div>
     <div class="inrow">
       <button id="imgBtn" title="Dịch từ ảnh chụp màn hình (hoặc dán ảnh bằng Ctrl+V)" aria-label="Chọn ảnh chụp màn hình">
@@ -138,13 +146,21 @@ header h1{font-size:15px;margin:0;font-weight:650;margin-right:auto;white-space:
 <div id="sheet">
   <h2>Cài đặt <button id="closeSheet">Xong</button></h2>
   <div class="f">
-    <label for="model">Model</label>
+    <label for="model">Model chế độ Nhanh</label>
     <select id="model">
-      <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (nhanh nhất)</option>
-      <option value="gemini-3.8-flash">Gemini 3.8 Flash (dịch tốt hơn)</option>
+      <option value="gemini-3.8-flash">Gemini 3.8 Flash (dịch tự nhiên — khuyên dùng)</option>
+      <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (nhanh nhất, câu đơn giản)</option>
       <option value="claude-haiku-5-5">Claude Haiku 5.5 (văn phong tự nhiên)</option>
     </select>
   </div>
+  <div class="f">
+    <label for="modelCareful">Model chế độ Kỹ</label>
+    <select id="modelCareful">
+      <option value="gemini-3.8-flash">Gemini 3.8 Flash — suy nghĩ kỹ hơn</option>
+      <option value="claude-sonnet-5-5">Claude Sonnet 5.5 — sát nghĩa nhất (cần Claude key)</option>
+    </select>
+  </div>
+  <label class="chk"><input type="checkbox" id="backTrans"> Hiện dòng dịch ngược sang tiếng Việt dưới câu tiếng Hàn (để kiểm tra ý)</label>
   <div class="f">
     <label for="geminiKey">Gemini API Key</label>
     <input id="geminiKey" type="password" placeholder="AIza..." spellcheck="false" autocomplete="off">
@@ -182,11 +198,11 @@ const LS = {
   set(k, v){ try{ localStorage.setItem('hvdich_'+k, JSON.stringify(v)); }catch(e){} }
 };
 const S = Object.assign({
-  geminiKey:'', claudeKey:'', model:'gemini-3.5-flash-lite', customModel:'',
-  tone:'boss', bossTitle:'대표님', autoCopy:true, glossary:''
+  geminiKey:'', claudeKey:'', model:'gemini-3.8-flash', customModel:'',
+  tone:'boss', bossTitle:'대표님', autoCopy:true, glossary:'', mode:'fast', modelCareful:'gemini-3.8-flash', backTrans:true
 }, LS.get('settings', {}));
 // Chuyển cài đặt cũ (model Gemini 2.x đã ngừng) sang model mới
-if (/^gemini-2\./.test(S.model)) S.model = 'gemini-3.5-flash-lite';
+if (/^gemini-2\./.test(S.model)) S.model = 'gemini-3.8-flash';
 if (/^gemini-2\./.test(S.customModel)) S.customModel = '';
 if (S.model === 'claude-haiku-4-5') S.model = 'claude-haiku-5-5';
 if (S.customModel === 'claude-haiku-4-5' || S.customModel === 'claude-haiku-5-5') { S.model = 'claude-haiku-5-5'; S.customModel = ''; }
@@ -204,6 +220,7 @@ const bind = (id, key, chk) => {
 };
 ['model','customModel','geminiKey','claudeKey','bossTitle','glossary'].forEach(k => bind(k, k));
 bind('autoCopy', 'autoCopy', true);
+bind('modelCareful', 'modelCareful'); bind('backTrans', 'backTrans', true);
 
 const sheet = $('#sheet'), sheetBg = $('#sheetBg');
 const openSheet = v => { sheet.classList.toggle('open', v); sheetBg.classList.toggle('open', v); };
@@ -217,6 +234,12 @@ function setTone(t){
 }
 document.querySelectorAll('#toneSeg button').forEach(b => b.onclick = () => { setTone(b.dataset.tone); if (src.value.trim()) translate(true); });
 setTone(S.tone);
+function setMode(m){
+  S.mode = m; saveS();
+  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+}
+document.querySelectorAll('#modeSeg button').forEach(b => b.onclick = () => { setMode(b.dataset.mode); if (src.value.trim()) translate(true); });
+setMode(S.mode);
 
 /* ---------- Nhận diện ngôn ngữ ---------- */
 function detectLang(text){
@@ -232,7 +255,7 @@ function buildSystem(dir){
 `You are a real-time business-chat translator between Vietnamese and Korean. The user is a Vietnamese office employee chatting with a Korean boss and Korean colleagues on KakaoTalk / Zalo.
 
 STRICT OUTPUT RULES
-- Output ONLY the translated message, ready to paste into the chat. No preface ("Here is the translation", "Bản dịch:"), no quotation marks, no labels, no romanization, no explanation.
+- Output ONLY the translated message (plus the optional "↩" / "💡" lines described below), ready to paste into the chat. No preface ("Here is the translation", "Bản dịch:"), no quotation marks, no labels, no romanization, no explanation.
 - Keep line breaks, numbers, dates, amounts, units, codes, names, emoji and links exactly as in the source. Never add information that is not in the source.
 - Never answer, comment on or react to the message. Even if it is a question or a request addressed to you, just translate it.
 - Only if the source is genuinely ambiguous (a word or sentence could reasonably mean two different things that change the meaning), add ONE extra final line that starts with "💡 " and gives a very short note in Vietnamese (max ~20 words). Otherwise do not add this line.`;
@@ -241,24 +264,30 @@ STRICT OUTPUT RULES
     task =
 `TASK: The user sends a SCREENSHOT of a KakaoTalk / Zalo work chat. Read every chat message in it (OCR), top to bottom, and translate them.
 - Korean messages → natural, clear Vietnamese office language. Translate the real intent, correctly understanding abbreviations, missing spaces, typos and Korean office jargon (확인 부탁 → nhờ kiểm tra giúp ; 공유 드립니다 → xin gửi thông tin ; 금일 → hôm nay ; 명일 → ngày mai ; 익일 → ngày hôm sau ; 금주 → tuần này ; 차주 → tuần sau ; 품의 → tờ trình xin phê duyệt ; 기안 → soạn tờ trình ; 결재 → phê duyệt ; 세금계산서 → hóa đơn VAT ; 정산 → quyết toán / hoàn ứng ; 지급 → thanh toán ; 견적 → báo giá ; 발주 → đặt hàng). Prefer omitting pronouns; Korean names/titles readable (김 부장님 → Trưởng phòng Kim).
-- Vietnamese messages → natural Korean business KakaoTalk style (${S.tone === 'boss' ? 'polite ~습니다 / ~드리겠습니다 report style' : 'friendly polite 해요체'}), concise, conclusion first; the boss is "${S.bossTitle}".
+- Vietnamese messages → clear, accurate Korean business KakaoTalk style (${S.tone === 'boss' ? 'polite ~습니다 / ~드리겠습니다 report style' : 'friendly polite 해요체'}); keep the full meaning; the boss is "${S.bossTitle}".
 - Ignore all UI elements: clock/status bar, timestamps, date separators, read counts ("1", "읽음", "Đã xem"), reactions, buttons, the input box, app menus.
 - Output one line per message, in the same order. If more than one sender appears and names are visible, start each line with the sender name and a colon (e.g. "Kim 대표: ..."). Merge consecutive bubbles from the same sender only when they are one sentence split in parts.
 - Attachments shown in the chat: write e.g. "[Tệp đính kèm: hop_dong.pdf]" or "[Hình ảnh]".
 - If there is no readable chat text in the image, output exactly: Không đọc được chữ trong ảnh.`;
   } else if (dir === 'vi') {
     const tone = S.tone === 'boss'
-      ? `RECIPIENT: the Korean boss. Use polite report style, mostly ~습니다 / ~드리겠습니다 / ~드릴게요 / ~부탁드립니다; a little ~해요 is fine where it sounds more natural. Respectful but short.`
-      : `RECIPIENT: a Korean colleague. Use friendly polite 해요체 (~해요, ~할게요, ~주세요, ~부탁해요). Light and natural, still courteous. Never use 반말.`;
+      ? `RECIPIENT: the Korean boss. Polite report style: mainly ~습니다 / ~드리겠습니다 / ~드릴게요 / ~부탁드립니다.`
+      : `RECIPIENT: a Korean colleague. Friendly polite 해요체 (~해요, ~할게요, ~주세요, ~부탁해요). Never use 반말.`;
+    const back = S.backTrans
+      ? `\nBACK-TRANSLATION (required): after the Korean text, add ONE final line that starts with "↩ " and contains a faithful, fairly literal Vietnamese translation of YOUR OWN Korean text (translate your Korean back — do NOT copy the original Vietnamese). This lets the user check that the Korean says exactly what they meant.`
+      : '';
+    const bt = S.bossTitle;
     task =
-`TASK: Translate the Vietnamese (or any non-Korean) message into natural Korean, in the style of real Korean office KakaoTalk messages.
+`TASK: Translate the Vietnamese (or any non-Korean) message into Korean for a KakaoTalk work chat.
 ${tone}
-STYLE
-- Natural, concise, conversational business Korean. NOT bureaucratic official-document style, NOT textbook style, no long stiff sentences.
-- Put the conclusion / key point first, then the reason or details. Short sentences; split long Vietnamese sentences. A Korean boss must understand it in a 2-second glance. Reordering is allowed, but keep every fact.
-- Drop Vietnamese politeness padding ("dạ", "ạ", "anh ơi", "em xin phép") unless it carries meaning; express politeness through Korean endings instead.
-- When the message refers to or addresses the director/boss ("Giám đốc", "Sếp", "anh/chị" meaning the boss), use "${S.bossTitle}".
-- Use 제 / 저 only when needed; Korean usually omits the subject.
+ACCURACY FIRST (most important)
+- Convey the FULL and EXACT meaning: every fact, number, date, request, condition, reason and promise, and the same level of politeness and urgency. Do not add, omit, summarize or soften anything.
+- Keep the order of ideas as in the original. Restructure only inside a sentence when Korean grammar needs it. Split a very long run-on sentence into 2–3 clear sentences.
+- If the Vietnamese wording is clumsy, translate what the writer clearly MEANS, but never invent content. If something is genuinely unclear, translate it neutrally and add the 💡 note.
+- Use clear, standard business Korean that any Korean manager understands immediately: correct particles, spacing and honorifics; common everyday office words; no slang, no rare Sino-Korean words, no stiff official-document style.
+- Vietnamese particles of politeness ("dạ", "ạ", "nha", "ơi", "em xin phép") are expressed through polite Korean endings, not translated as words.
+- The boss ("Giám đốc", "Sếp", or "anh/chị" meaning the boss) → "${bt}". Romanized titles (Sa chang nim / Sajangnim, Dae pyo nim, Bu jang nim, Tim jang nim, Beop in jang nim) → 사장님, 대표님, 부장님, 팀장님, 법인장님.
+- Self-reference: 저 / 제 only when needed.${back}
 TERMINOLOGY (use these)
 - Hóa đơn VAT / hóa đơn đỏ / hóa đơn GTGT → 세금계산서
 - Thanh toán: paying money to a supplier/person → 지급; payment by card / approval of a payment → 결제
@@ -266,15 +295,36 @@ TERMINOLOGY (use these)
 - Đã xong / đã hoàn thành → 완료했습니다 ; Đang kiểm tra → 확인 중입니다 ; Sẽ gửi → 보내드리겠습니다 / 전달드리겠습니다
 - Báo giá → 견적(서) ; Hợp đồng → 계약(서) ; Đơn đặt hàng → 발주(서) ; Công nợ phải thu → 미수금 ; Công nợ phải trả → 미지급금
 - Tạm ứng → 가불 / 선지급 ; Hoàn ứng, quyết toán chi phí → 정산 ; Lương → 급여 ; Chứng từ → 증빙
-- Hôm nay / ngày mai / tuần sau → 오늘 / 내일 / 다음 주`;
+- Hôm nay / ngày mai / tuần sau → 오늘 / 내일 / 다음 주 ; Hợp đồng thử việc → 수습 계약서 ; Phụ lục → 부록 ; Nhân viên mới → 신규 직원 ; Bảng lương → 급여표
+EXAMPLES (boss tone)
+VI: Sa chang nim, tôi gửi lại hợp đồng thử việc của 2 nhân viên mới. Trong đây có 1 phụ lục II, đây là phần đính kèm của HĐ để khớp với bảng lương tôi làm, nếu 2 nhân viên đó có thắc mắc gì vui lòng nói họ hãy liên lạc tôi để được giải thích kỹ nhất, cảm ơn sếp ạ
+KO: 사장님, 신규 직원 2명의 수습 계약서를 다시 보내드립니다.
+계약서에 부록 II가 포함되어 있는데, 제가 작성한 급여표와 맞추기 위한 계약서 첨부 자료입니다.
+두 직원이 궁금한 점이 있으면 저에게 연락하라고 전해 주시면 자세히 설명드리겠습니다. 감사합니다.${S.backTrans ? `
+↩ Thưa Giám đốc, tôi gửi lại hợp đồng thử việc của 2 nhân viên mới. Trong hợp đồng có Phụ lục II, đây là tài liệu đính kèm hợp đồng để khớp với bảng lương tôi đã làm. Nếu 2 nhân viên có thắc mắc gì, xin nhắn họ liên hệ với tôi, tôi sẽ giải thích chi tiết. Cảm ơn Giám đốc.` : ''}
+VI: Dạ em kiểm tra xong hóa đơn VAT tháng 11 rồi ạ, còn tờ trình thì sáng mai em gửi sếp nha
+KO: 11월 세금계산서 확인을 완료했습니다. 품의서는 내일 오전에 ${bt}께 올리겠습니다.${S.backTrans ? `
+↩ Tôi đã kiểm tra xong hóa đơn VAT tháng 11. Còn tờ trình thì sáng mai tôi sẽ gửi lên Giám đốc.` : ''}
+VI: Sếp ơi bên NCC hỏi khi nào mình thanh toán đợt 2, em nên trả lời họ thế nào ạ
+KO: ${bt}, 거래처에서 2차 대금을 언제 지급하는지 문의하고 있습니다. 어떻게 답변하면 될까요?${S.backTrans ? `
+↩ Thưa Giám đốc, nhà cung cấp đang hỏi khi nào mình thanh toán đợt 2. Tôi nên trả lời họ thế nào ạ?` : ''}`;
   } else {
     task =
-`TASK: Translate the Korean message into natural, clear Vietnamese office language.
-- Translate the real intent, not word-for-word. The writer is often the Korean boss: make the request, deadline and expected action crystal clear.
+`TASK: Translate the Korean message into Vietnamese.
+ACCURACY FIRST (most important)
+- Convey the FULL and EXACT meaning: who must do what, by when, conditions, numbers, and the writer's tone (urgent, displeased, appreciative, casual). Do not add, omit or summarize.
 - Correctly understand abbreviations, missing spaces, typos, chat slang and Korean office jargon, e.g.:
-  확인 부탁 / 확인 부탁드립니다 → nhờ kiểm tra giúp ; 공유 드립니다 → xin gửi thông tin để mọi người nắm ; 금일 → hôm nay ; 명일 → ngày mai ; 익일 → ngày hôm sau ; 금주 → tuần này ; 차주 → tuần sau ; 품의 → tờ trình xin phê duyệt ; 기안 → soạn tờ trình / đề xuất ; 결재 → phê duyệt ; 세금계산서 → hóa đơn VAT ; 정산 → quyết toán / hoàn ứng ; 지급 → thanh toán (trả tiền) ; 미수금 → công nợ phải thu ; 견적 → báo giá ; 발주 → đặt hàng ; ㅇㅋ → OK ; ㄱㅅ → cảm ơn ; 수고하셨습니다 → cảm ơn mọi người đã vất vả ; ASAP → càng sớm càng tốt.
-- Natural Vietnamese: prefer omitting pronouns; if one is needed, use a neutral form (tôi / bạn / mọi người). Keep Korean names and titles readable (e.g. 김 부장님 → Trưởng phòng Kim).
-- Keep it short and easy to act on.`;
+  확인 부탁 / 확인 부탁드립니다 → nhờ kiểm tra giúp ; 공유 드립니다 → xin gửi thông tin để mọi người nắm ; 금일 → hôm nay ; 명일 → ngày mai ; 익일 → ngày hôm sau ; 금주 → tuần này ; 차주 → tuần sau ; 품의 → tờ trình xin phê duyệt ; 기안 → soạn tờ trình / đề xuất ; 결재 → phê duyệt ; 세금계산서 → hóa đơn VAT ; 정산 → quyết toán / hoàn ứng ; 지급 → thanh toán (trả tiền) ; 미수금 → công nợ phải thu ; 견적 → báo giá ; 발주 → đặt hàng ; ㅇㅋ → OK ; ㄱㅅ → cảm ơn ; 수고하셨습니다 → cảm ơn đã vất vả ; ASAP → càng sớm càng tốt.
+- Write clear, easy-to-understand Vietnamese office language: complete sentences, common words, natural word order. No awkward machine-translation phrasing, no hard Sino-Vietnamese words.
+- Pronouns: prefer omitting; if needed use a neutral form (tôi / bạn / mọi người / anh chị). Names and titles readable: 김 부장님 → Trưởng phòng Kim.
+- If a word is genuinely ambiguous, add the 💡 note.
+EXAMPLES
+KO: 금일 중으로 11월 급여 자료 공유 부탁드립니다. 차주 월 결재 예정입니다.
+VI: Trong hôm nay nhờ gửi giúp tài liệu lương tháng 11. Dự kiến thứ Hai tuần sau sẽ trình duyệt.
+KO: 이거 왜 아직도 처리 안됐어요? 오늘 안으로 꼭 마무리해주세요
+VI: Sao việc này vẫn chưa được xử lý? Trong hôm nay nhất định phải làm xong nhé.
+KO: 확인했습니다 수고하셨어요
+VI: Đã xem rồi. Cảm ơn đã vất vả.`;
   }
   const lines = (S.glossary || '').split('\n').map(s => s.trim()).filter(Boolean);
   const g = lines.length ? `\nCOMPANY GLOSSARY (highest priority, format "Vietnamese = Korean"; apply in both directions):\n${lines.join('\n')}` : '';
@@ -320,24 +370,34 @@ async function geminiFetch(model, key, body, signal){
     method:'POST', signal, headers:{ 'Content-Type':'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body)
   });
 }
-async function streamGemini({ model, key, system, text, image, signal }, onText){
+async function streamGemini({ model, key, system, text, image, signal, careful }, onText){
   const parts = image ? [{ inline_data: { mime_type: image.mime, data: image.b64 } }, { text: text || 'Translate the chat messages in this screenshot.' }] : [{ text }];
   const base = {
     systemInstruction: { parts: [{ text: system }] },
     contents: [{ role:'user', parts }],
-    generationConfig: { temperature: 0.2, maxOutputTokens: image ? 4096 : 1024 }
+    generationConfig: { maxOutputTokens: image ? 8192 : 4096 }
   };
   const tries = [...new Set([workingGemini && workingGemini.from === model ? workingGemini.to : model, model, ...GEMINI_FALLBACK])];
   let res = null, used = null;
   for (const m of tries) {
     const body = JSON.parse(JSON.stringify(base));
-    // Tắt / giảm "suy nghĩ" để trả lời nhanh nhất
-    if (/2\.5-flash/.test(m)) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-    else if (/^gemini-3/.test(m) || /latest/.test(m)) body.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+    // Mức "suy nghĩ" theo từng model:
+    //  - Flash-Lite: minimal (nhanh nhất)
+    //  - Flash 3.8 trở lên: low (model này không nhận minimal) — đủ để câu văn tự nhiên mà vẫn nhanh
+    //  - Gemini 2.5: tắt suy nghĩ bằng thinkingBudget
+    if (/^gemini-2\.5/.test(m)) { body.generationConfig.thinkingConfig = { thinkingBudget: 0 }; body.generationConfig.temperature = 0.3; }
+    else if (careful) body.generationConfig.thinkingConfig = { thinkingLevel: 'medium' };   // chế độ Kỹ
+    else if (/lite/.test(m)) body.generationConfig.thinkingConfig = { thinkingLevel: 'minimal' };
+    else body.generationConfig.thinkingConfig = { thinkingLevel: 'low' };
     res = await geminiFetch(m, key, body, signal);
-    if (res.status === 400 && body.generationConfig.thinkingConfig) {
+    // Nếu model không nhận mức đã chọn → thử "low", rồi bỏ hẳn cấu hình suy nghĩ
+    for (const fb of [{ thinkingLevel: 'low' }, null]) {
+      if (res.status !== 400) break;
       const t = await res.clone().text();
-      if (/thinking/i.test(t)) { delete body.generationConfig.thinkingConfig; res = await geminiFetch(m, key, body, signal); }
+      if (!/thinking/i.test(t)) break;
+      if (fb && JSON.stringify(fb) === JSON.stringify(body.generationConfig.thinkingConfig)) continue;
+      if (fb) body.generationConfig.thinkingConfig = fb; else delete body.generationConfig.thinkingConfig;
+      res = await geminiFetch(m, key, body, signal);
     }
     if (res.status !== 404) { used = m; break; }
   }
@@ -346,10 +406,19 @@ async function streamGemini({ model, key, system, text, image, signal }, onText)
     workingGemini = { from: model, to: used };
     setTimeout(() => setStatus(`Model "${model}" không còn — đã tự dùng "${used}"`, 'ok'), 50);
   }
+  let got = false, finish = '', blocked = '';
   await readSSE(res, j => {
     if (j.error) throw new Error(j.error.message || 'Lỗi Gemini');
-    for (const p of (j?.candidates?.[0]?.content?.parts || [])) if (p.text && !p.thought) onText(p.text);
+    if (j.promptFeedback?.blockReason) blocked = j.promptFeedback.blockReason;
+    const c = j?.candidates?.[0];
+    if (c?.finishReason) finish = c.finishReason;
+    for (const p of (c?.content?.parts || [])) if (p.text && !p.thought) { got = true; onText(p.text); }
   });
+  if (!got) {
+    if (blocked || /SAFETY|BLOCK|PROHIBITED/.test(finish)) throw new Error('Gemini từ chối nội dung này (bộ lọc an toàn) — thử Claude');
+    if (finish === 'MAX_TOKENS') throw new Error('Gemini hết giới hạn độ dài — thử lại hoặc chia nhỏ đoạn văn');
+    throw new Error('Gemini không trả về bản dịch' + (finish ? ` (${finish})` : '') + ' — thử lại');
+  }
 }
 async function streamClaude({ model, key, system, text, image, signal }, onText){
   const content = image
@@ -358,7 +427,7 @@ async function streamClaude({ model, key, system, text, image, signal }, onText)
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method:'POST', signal,
     headers:{ 'Content-Type':'application/json', 'x-api-key': key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
-    body: JSON.stringify({ model, max_tokens: image ? 4096 : 1024, temperature: 0.2, stream: true, system, messages: [{ role:'user', content }] })
+    body: JSON.stringify({ model, max_tokens: image ? 8192 : 2048, temperature: 0.3, stream: true, system, messages: [{ role:'user', content }] })
   });
   if (!res.ok) throw new Error(await httpError(res, 'Claude'));
   await readSSE(res, j => {
@@ -388,7 +457,7 @@ function setStatus(t, cls){ statusEl.textContent = t; statusEl.className = cls |
 let items = LS.get('items', []);   // {d, s, o, h}
 let live = null;                   // mục đang gắn với ô nhập
 const dom = new WeakMap();
-const saveItems = () => LS.set('items', items.filter(it => it.o).slice(-10).map(({d,s,o,h}) => ({d,s,o,h})));
+const saveItems = () => LS.set('items', items.filter(it => it.o).slice(-10).map(({d,s,o,h,b}) => ({d,s,o,h,b})));
 
 function makeItem(it){
   const el = document.createElement('div'); el.className = 'item';
@@ -397,7 +466,8 @@ function makeItem(it){
   const o = document.createElement('div'); o.className = 'out';
   const cp = document.createElement('button'); cp.className = 'cp'; cp.textContent = 'Copy';
   const h = document.createElement('div'); h.className = 'hint';
-  row.append(o, cp); el.append(s, row, h);
+  const bk = document.createElement('div'); bk.className = 'back';
+  row.append(o, cp); el.append(s, row, bk, h);
   const doCopy = async ev => {
     ev.stopPropagation();
     const ok = await copyText(it.o);
@@ -405,7 +475,7 @@ function makeItem(it){
     setTimeout(() => { cp.classList.remove('done'); cp.textContent = 'Copy'; }, 1300);
   };
   cp.onclick = doCopy; el.onclick = doCopy;
-  dom.set(it, { el, s, o, h, cp });
+  dom.set(it, { el, s, o, h, cp, bk });
   paint(it, true);
   return el;
 }
@@ -417,6 +487,8 @@ function paint(it, final){
   r.o.textContent = it.o;
   r.o.classList.toggle('typing', !final);
   r.h.textContent = it.h || ''; r.h.style.display = it.h ? 'block' : 'none';
+  r.bk.innerHTML = ''; r.bk.style.display = it.b ? 'block' : 'none';
+  if (it.b) { const lb = document.createElement('b'); lb.textContent = 'Nghĩa: '; r.bk.append(lb, document.createTextNode(it.b)); }
   r.el.classList.toggle('live', it === live);
 }
 function renderList(){
@@ -437,12 +509,18 @@ wideMQ.addEventListener('change', () => { renderList(); autoGrow(); });
 /* ---------- Dịch ---------- */
 const cache = new Map();
 let ctrl = null, reqId = 0, timer = null, inFlight = false, commitAfter = false;
-const getModel = () => (S.customModel || S.model || 'gemini-3.5-flash-lite').trim();
+const isCareful = () => S.mode === 'careful';
+const getModel = () => (isCareful() ? (S.modelCareful || 'gemini-3.8-flash') : (S.customModel || S.model || 'gemini-3.8-flash')).trim();
 
 function splitOut(acc){
-  const main = [], hints = [];
-  for (const l of acc.replace(/\r/g,'').split('\n')) (l.trim().startsWith('💡') ? hints : main).push(l);
-  return { o: main.join('\n').trim(), h: hints.join(' ').trim() };
+  const main = [], hints = [], backs = [];
+  for (const l of acc.replace(/\r/g,'').split('\n')) {
+    const t = l.trim();
+    if (t.startsWith('💡')) hints.push(t);
+    else if (t.startsWith('↩')) backs.push(t.replace(/^↩\s*/, ''));
+    else main.push(l);
+  }
+  return { o: main.join('\n').trim(), h: hints.join(' ').trim(), b: backs.join(' ').trim() };
 }
 
 function dropLive(){
@@ -455,7 +533,7 @@ function dropLive(){
 async function translate(force){
   clearTimeout(timer);
   const text = src.value.trim();
-  if (!text) { ctrl?.abort(); reqId++; inFlight = false; lastKey = ''; dropLive(); setStatus('Gõ hoặc dán tiếng Việt / tiếng Hàn — tự nhận diện và dịch'); return; }
+  if (!text) { ctrl?.abort(); reqId++; inFlight = false; lastKey = ''; dropLive(); setStatus('Gõ xong bấm Enter (hoặc nút Dịch) — dán chữ / ảnh thì dịch ngay'); return; }
   const dir = detectLang(text);
   if (!dir) return;
 
@@ -464,12 +542,12 @@ async function translate(force){
   const key = provider === 'claude' ? S.claudeKey : S.geminiKey;
   if (!key) { setStatus(`Chưa có ${provider === 'claude' ? 'Claude' : 'Gemini'} API Key — bấm ⚙`, 'err'); openSheet(true); commitAfter = false; return; }
 
-  const ck = [text, dir, S.tone, S.bossTitle, model, S.glossary].join('\u0001');
+  const ck = [text, dir, S.tone, S.bossTitle, model, S.glossary, S.mode, S.backTrans].join('\u0001');
   if (ck === lastKey && !force) return;
   lastKey = ck;
 
   if (!live) {
-    live = { d: dir, s: text, o: '', h: '' };
+    live = { d: dir, s: text, o: '', h: '', b: '' };
     if (!items.length) list.innerHTML = '';
     items.push(live);
     while (items.length > 10) { const x = items.shift(); dom.get(x)?.el.remove(); }
@@ -486,11 +564,11 @@ async function translate(force){
   ctrl = new AbortController(); inFlight = true;
   const t0 = performance.now();
   let acc = '';
-  it.o = ''; it.h = ''; paint(it, false); scrollDown();
-  setStatus(`Đang dịch ${dir === 'vi' ? 'Việt → Hàn' : 'Hàn → Việt'}…`);
+  it.o = ''; it.h = ''; it.b = ''; paint(it, false); scrollDown();
+  setStatus(`${isCareful() ? 'Đang dịch kỹ' : 'Đang dịch'} ${dir === 'vi' ? 'Việt → Hàn' : 'Hàn → Việt'}…`);
   try {
     const fn = provider === 'claude' ? streamClaude : streamGemini;
-    await fn({ model, key, system: buildSystem(dir), text, signal: ctrl.signal }, chunk => {
+    await fn({ model, key, system: buildSystem(dir), text, signal: ctrl.signal, careful: isCareful() }, chunk => {
       if (my !== reqId) return;
       acc += chunk; Object.assign(it, splitOut(acc)); paint(it, false); scrollDown();
     });
@@ -526,7 +604,7 @@ function commit(){            // chốt câu hiện tại, xoá ô nhập để 
 function send(){
   const text = src.value.trim();
   if (!text) return;
-  const ck = [text, detectLang(text), S.tone, S.bossTitle, getModel(), S.glossary].join('\u0001');
+  const ck = [text, detectLang(text), S.tone, S.bossTitle, getModel(), S.glossary, S.mode, S.backTrans].join('\u0001');
   if (ck === lastKey && live && live.o && !inFlight) { commit(); return; }
   commitAfter = true;
   if (ck === lastKey && inFlight) return;      // đang dịch → chốt khi xong
@@ -535,12 +613,15 @@ function send(){
 
 /* ---------- Ô nhập ---------- */
 function autoGrow(){ if (isWide()) { src.style.height = ''; return; } src.style.height = 'auto'; src.style.height = Math.min(src.scrollHeight + 2, 140) + 'px'; }
-const schedule = () => { clearTimeout(timer); timer = setTimeout(() => translate(false), 400); };
-let composing = false;
-src.addEventListener('compositionstart', () => composing = true);
-src.addEventListener('compositionend', () => { composing = false; schedule(); });
-src.addEventListener('input', () => { autoGrow(); if (!composing) schedule(); });
-src.addEventListener('paste', () => setTimeout(() => { autoGrow(); translate(false); }, 0));
+// Không tự dịch khi đang gõ (tránh giật, tránh dịch câu dở). Dán chữ vào thì dịch ngay.
+src.addEventListener('input', () => {
+  autoGrow();
+  if (!src.value.trim()) { ctrl?.abort(); reqId++; inFlight = false; lastKey = ''; dropLive(); }
+});
+src.addEventListener('paste', e => {
+  if ([...(e.clipboardData?.items || [])].some(x => x.kind === 'file')) return;   // dán ảnh: xử lý riêng
+  setTimeout(() => { autoGrow(); translate(false); }, 0);
+});
 
 /* ---------- Dịch từ ảnh chụp màn hình ---------- */
 const preview = $('#preview'), previewImg = $('#previewImg'), fileIn = $('#fileIn');
@@ -597,7 +678,7 @@ async function translateImage(file){
   let acc = '';
   try {
     const fn = provider === 'claude' ? streamClaude : streamGemini;
-    await fn({ model, key, system: buildSystem('img'), text: '', image, signal: imgCtrl.signal }, chunk => {
+    await fn({ model, key, system: buildSystem('img'), text: '', image, signal: imgCtrl.signal, careful: isCareful() }, chunk => {
       if (my !== imgReq) return;
       acc += chunk; Object.assign(it, splitOut(acc)); paint(it, false); scrollDown();
     });
